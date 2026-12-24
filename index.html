@@ -170,7 +170,7 @@ function sendOrder(){
   if(WHATSAPP_NUMBER==="59800000000"){alert("Primero cambiá WHATSAPP_NUMBER por el número real de la granja en el código.");return;}
   const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
   let message="¡Hola! Quiero hacer este pedido en Granja Don Ortiz:%0A%0A";
-  cart.forEach(item=>{message+=`• ${item.qty} x ${encodeURIComponent(item.name)} — ${encodeURIComponent(money(item.price*item.qty))}%0A`;});
+  cart.forEach(item=>{message+=`• ${item.qty}  ${encodeURIComponent(item.name)} — ${encodeURIComponent(money(item.price*item.qty))}%0A`;});
   message+=`%0ATotal: ${encodeURIComponent(money(total))}%0A%0A¿Me confirman disponibilidad?`;
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`,"_blank");
 }
